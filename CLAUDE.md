@@ -57,6 +57,10 @@ Top nav: Overview, Foundations, Components, Playground, Screen builder.
 - **Playground controls:** every input, select and picker is 40px tall, with the same chevron.
 - Writing: sentence case and plain language.
 
+## Tokens and nested themes
+
+`tokens/anvil-tokens.css` starts with `:root, [data-theme] { ... }`, not `:root, [data-theme="core-light"]`. Keep it that way, including if the file is ever regenerated from `tokens.json`. Many tokens are aliases, such as the button color pointing at the brand color. Repeating the base block on every `[data-theme]` element lets those aliases resolve again inside a nested theme, like the four theme cards on Foundations.
+
 ## Cache busting
 
 CSS, JS and iframe links carry `?v=YYYYMMDDx`. When you change a CSS or JS file, bump its `?v=` in every page that loads it. Otherwise browsers keep showing the old version.

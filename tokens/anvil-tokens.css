@@ -1,7 +1,8 @@
 /* Anvil design tokens. Generated from tokens/tokens.json. */
 /* Themes: set data-theme on <html> to core-light, core-dark, pli-light, pli-dark. core-light is the default. */
 
-:root, [data-theme="core-light"] {
+/* [data-theme] repeats the base tokens on any element that sets a theme, so aliases (like the button color pointing at the brand color) resolve again inside a nested theme. */
+:root, [data-theme] {
   --background-base: var(--purple-975);
   --background-surface: var(--neutral-1000);
   --background-neutral: var(--neutral-939);
