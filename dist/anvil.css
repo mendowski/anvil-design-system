@@ -301,17 +301,14 @@
 }
 .anvil-input__native::placeholder { color: var(--form-input-control-text-placeholder); opacity: 1; }
 .anvil-input__native:disabled { color: var(--form-input-control-text-disabled); -webkit-text-fill-color: var(--form-input-control-text-disabled); }
-/* Browser autofill: keep the browser's tint off the inner text area (it showed as
-   a light blue box inside the field) and tint the whole field instead, so it still
-   reads as autofilled but follows the field's shape and radius. */
-.anvil-input:has(.anvil-input__native:autofill) { background: var(--background-status-info-subdued); }
+/* Browser autofill: look like any other filled field. The long transition keeps
+   the browser's own autofill color from ever painting in, so nothing sits on top of
+   the field's border or focus ring. */
 .anvil-input__native:-webkit-autofill,
 .anvil-input__native:-webkit-autofill:hover,
 .anvil-input__native:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--form-input-control-text-filled);
   caret-color: var(--form-input-control-text-filled);
-  -webkit-box-shadow: 0 0 0 1000px var(--background-status-info-subdued) inset;
-  box-shadow: 0 0 0 1000px var(--background-status-info-subdued) inset;
   transition: background-color 600000s 0s, color 600000s 0s;
 }
 .anvil-input__unit { flex: none; color: var(--form-input-control-text-placeholder); }
