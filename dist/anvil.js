@@ -401,6 +401,7 @@
     var value = p.value !== undefined ? p.value : internal[0];
     var shown = React.useState(!!p.defaultVisible);
     var visible = shown[0];
+    var focus = React.useState(false);
     var status = p.status;
     var viewOnly = !!p.readOnly;
     var create = p.mode === "create";
@@ -451,9 +452,15 @@
 
     if (!create) return h("div", { className: cx("anvil-password-field", p.className), style: p.style }, field);
 
-    return h("div", { className: cx("anvil-password-field", p.className), style: p.style },
+    // Matches Figma: when the field is empty, strength and requirements stay
+    // hidden until it gets focus or shows an error. Once there's a value they stay.
+    var open = !!value || focus[0] || status === "error" || p.state === "focus-input" || p.state === "focus-button" || p.showRequirements === true;
+    if (p.showRequirements === false) open = false;
+    function onBlur(e) { if (!e.currentTarget.contains(e.relatedTarget)) focus[1](false); }
+
+    return h("div", { className: cx("anvil-password-field", p.className), style: p.style, onFocus: function () { focus[1](true); }, onBlur: onBlur },
       field,
-      h("div", { className: "anvil-password__tools" },
+      !open ? null : h("div", { className: "anvil-password__tools" },
         h("div", { className: "anvil-strength anvil-strength--" + strength, id: id + "-strength", "aria-live": "polite" },
           h("div", { className: "anvil-strength__bar" },
             h("span", { className: "anvil-strength__seg" }), h("span", { className: "anvil-strength__seg" }), h("span", { className: "anvil-strength__seg" })),

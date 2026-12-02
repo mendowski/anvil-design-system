@@ -6,6 +6,7 @@ Password input is for entering or creating a password, with a Show/Hide toggle a
 
 - **Sign in** (default): the field and the Show/Hide button. `autocomplete` is `current-password`.
 - **Create** (`mode="create"`): adds a three-part strength bar and a requirements list that update as people type. `autocomplete` is `new-password`.
+- When the field is empty, the strength bar and requirements stay hidden until it gets focus or shows an error, as in Figma. Once there's a value they stay visible. Pass `showRequirements` (`true` or `false`) to override.
 
 ## Strength
 

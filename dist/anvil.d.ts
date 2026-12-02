@@ -153,6 +153,8 @@ export interface PasswordInputProps extends FieldProps {
   defaultVisible?: boolean;
   requirements?: PasswordRequirement[];
   requirementsTitle?: string;
+  /** Create mode only. By default strength and requirements show on focus, on error or once there's a value. true always shows them; false always hides them. */
+  showRequirements?: boolean;
   /** Words the password must not contain, such as the person's name and email. */
   excludeWords?: string[];
   state?: "hover-input" | "focus-input" | "hover-button" | "focus-button";
