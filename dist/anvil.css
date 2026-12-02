@@ -301,6 +301,10 @@
 }
 .anvil-input__native::placeholder { color: var(--form-input-control-text-placeholder); opacity: 1; }
 .anvil-input__native:disabled { color: var(--form-input-control-text-disabled); -webkit-text-fill-color: var(--form-input-control-text-disabled); }
+/* The field draws its own rounded focus ring, so the native input and the Show/Hide
+   button never get the browser outline, even on pages with a global :focus-visible rule. */
+.anvil-input__native:focus-visible,
+.anvil-password__toggle:focus-visible { outline: none; }
 /* Browser autofill: look like any other filled field. The long transition keeps
    the browser's own autofill color from ever painting in, so nothing sits on top of
    the field's border or focus ring. */
